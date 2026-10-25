@@ -18,6 +18,7 @@
             <p>ID: {{ $book->id }}</p>
             <h3>{{ $book->title }}</h3>
             <p>Penulis: {{ $book->author }}</p>
+            <p>Kategori: {{ $book->category?->name ?? 'Belum ada kategori' }}</p>
             <p>Tahun Terbit: {{ $book->year }}</p>
             <p>Stok: {{ $book->stock }}</p>
 
