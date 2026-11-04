@@ -5,6 +5,12 @@
 @section('content')
     <h2>Daftar Buku</h2>
 
+    @can('manage-users')
+    <p>
+        <a href="{{ route('users.index') }}">Pengelolaan Pengguna</a>
+    </p>
+    @endcan
+
      <form action="{{ route('logout') }}" method="POST">
         @csrf
         <button type="submit">Logout</button>

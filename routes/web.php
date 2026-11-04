@@ -6,6 +6,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -21,14 +22,19 @@ Route::middleware('guest')->group(function () {
         ->name('login.submit');
 });
 
-// Route logout hanya untuk pengguna yang sudah login
+// Route logout
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Route buku hanya bisa diakses setelah login
+// Route buku hanya untuk pengguna yang sudah login
 Route::middleware('auth')->group(function () {
     Route::resource('books', BookController::class);
+});
+
+// Route pengelolaan pengguna khusus admin
+Route::middleware(['auth', 'can:manage-users'])->group(function () {
+    Route::resource('users', UserController::class);
 });
 
 // Route lainnya
