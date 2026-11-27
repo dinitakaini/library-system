@@ -38,9 +38,9 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'create', 'store']);
 
     // Peminjaman
-    Route::get('/loans', [LoanController::class, 'index']);
-    Route::get('/loans/create', [LoanController::class, 'create']);
-    Route::post('/loans', [LoanController::class, 'store']);
+    Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::get('/loans/create', [LoanController::class, 'create'])->name('loans.create');
+    Route::post('/loans', [LoanController::class, 'store'])->name('loans.store');
 
     // Pengembalian
     Route::patch('/loans/{id}/return', [LoanController::class, 'returnBook'])
